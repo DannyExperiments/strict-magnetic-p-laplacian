@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the manuscript using these details."
+title: "A strict magnetic p-Laplacian bound on the plane"
+type: software
+authors:
+  - name: DannyExperiments
+preferred-citation:
+  type: article
+  title: "A strict magnetic p-Laplacian bound on the plane"
+  authors:
+    - name: DannyExperiments
+repository-code: "https://github.com/DannyExperiments/strict-magnetic-p-laplacian"

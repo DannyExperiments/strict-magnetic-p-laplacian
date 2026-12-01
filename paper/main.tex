@@ -1,0 +1,112 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{m}{n}{<5><6><7><8> cmr8 <9> cmr9 <10><10.95> cmr10 <12><14.4><17.28><20.74><24.88> cmr12}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{A strict magnetic p-Laplacian bound on the plane}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+For a nonzero constant magnetic field and $p>2$, the plane's magnetic $p$-Laplacian infimum strictly exceeds the published nonlinear Landau coefficient $(2/p)^{p/2}|B|^{p/2}$. A local positive defect on a square transfers to every square by magnetic translation.
+\end{abstract}
+\maketitle
+\section{The constant-field variational infimum}
+
+Use the symmetric vector potential \(A(x)=B(-x_2,x_1)/2\), and write \(D=\nabla+iA\). The variational infimum \(\lambda_p^B(\mathbb R^2)\) is that of \(\int|Du|^p/\int |u|^p\) on nonzero functions in the magnetic Sobolev completion of \(C_c^\infty(\mathbb R^2;\mathbb C)\). Krej\v{c}i\v{r}\'ik and Sannipoli prove the non-strict lower bound with coefficient \((2/p)^{p/2}|B|^{p/2}\) and ask about equality at \(p>2\) \cite[Theorem~1.1 and Section~5(1)]{source}.
+
+\begin{theorem}
+If \(p>2\) and \(B\ne0\), then
+\[
+\lambda_p^B(\mathbb R^2)>(2/p)^{p/2}|B|^{p/2}.
+\]
+\end{theorem}
+
+The infimum at \(B=0\) is zero by dilation. The exact improved constant and the existence of a whole-plane minimizer remain open. Weighted magnetic Hardy bounds such as \cite{hardy} concern a different variational problem.
+
+\section{Exact defect formula}
+It suffices to consider \(B>0\), since conjugation reverses \(B\). Set \(q=p/2>1\) and \(c=B/q\). For a smooth function \(u\) let \(\rho=|u|\), \(Y=|Du|^2\), and \(L=D_1-iD_2\). For \(u\) compactly supported, the current
+\[
+J=\rho^{p-2}\operatorname{Im}(\bar u Du)
+\]
+is \(C^1\), including at the zeros of \(u\): the coefficient \(|u|^{p-2}\bar u\) is a \(C^1\) function of the two real components of \(u\), whose derivative at zero vanishes. At a nonzero point write \(u=\rho e^{i\theta}\) locally and \(V=\nabla\theta+A\). Then \(J=\rho^p V\), \(\operatorname{curl}V=B\), and
+\[
+\operatorname{Im}(\overline{D_1u}D_2u)
+=\rho(\partial_1\rho\,V_2-\partial_2\rho\,V_1).
+\]
+Thus, with \(\operatorname{curl}J=\partial_1J_2-\partial_2J_1\), the product rule gives
+\[
+\operatorname{curl}J=B\rho^p+p\rho^{p-2}\operatorname{Im}(\overline{D_1u}D_2u).
+\]
+The identity holds at the zeros too, since both sides vanish. The integral of the curl is zero by compact support. Using
+\[
+|Lu|^2=Y+2\operatorname{Im}(\overline{D_1u}D_2u),
+\]
+we obtain
+\[
+\int \rho^{p-2}(Y-|Lu|^2)=c\int\rho^p.
+\]
+
+The pointwise convexity defect
+\[
+H(u,Du)=Y^q-q(c\rho^2)^{q-1}Y+(q-1)(c\rho^2)^q
+\]
+is nonnegative: \(Y^q\) lies above its tangent at \(c\rho^2\), with equality exactly when \(Y=c\rho^2\). Define the equally nonnegative local density
+\[
+F(u,Du)=H(u,Du)+q c^{q-1}\rho^{p-2}|Lu|^2.
+\]
+The integrated identity becomes
+\[
+\int_{\mathbb R^2}F(u,Du)=\int_{\mathbb R^2}|Du|^p-c^q\int_{\mathbb R^2}|u|^p. \tag{1}
+\]
+
+\section{Positive local gap for the defect}
+Let \(Q=(0,1)^2\). We show that there is \(\delta>0\) (allowed to depend on \(p,B\)) with
+\[
+\int_Q F(u,Du)\ge \delta\int_Q |u|^p \tag{2}
+\]
+for every smooth \(u\) on a neighborhood of \(\overline Q\), with no boundary condition. Otherwise, by homogeneity there is a sequence \(u_j\) of such functions with \(\int_Q |u_j|^p=1\) and \(\int_Q F(u_j,Du_j)\to0\).
+
+Young's inequality gives \(q(c\rho^2)^{q-1}Y\le \tfrac12 Y^q+C\rho^{2q}\) for a constant \(C=C(p,B)\). Therefore \(H\ge \tfrac12 |Du|^p-C|u|^p\), and the sequence is bounded in magnetic \(W^{1,p}(Q)\). The vector potential is bounded on \(Q\), so the ordinary \(W^{1,p}(Q)\) norms are bounded as well. The Morrey embedding and compactness into continuous functions on the closed square, since \(p>2\), yield a uniformly convergent subsequence with limit \(u\) and \(\int_Q|u|^p=1\).
+
+Choose a disk \(U\Subset Q\) on whose closure \(|u|\) has a positive lower bound, and a nonempty disk \(U'\Subset U\). By uniform convergence \(|u_j|\) is bounded below on \(U\) for all sufficiently large \(j\); the second term of \(F\) now shows that \(Lu_j\to0\) strongly in \(L^2(U)\). In distributions \(Lu=0\) on \(U\). In this gauge,
+\[
+L=\partial_1-i\partial_2+\tfrac B2(x_1-i x_2).
+\]
+Multiplication by \(e^{B|x|^2/4}\) turns the equation into the anti-holomorphic Cauchy--Riemann equation. By the Cauchy--Riemann Weyl lemma, \(e^{B|x|^2/4}u\) is a smooth anti-holomorphic function on \(U\).
+
+In fact \(Du_j\to Du\) strongly in \(L^2(U')\). To see this, take a real smooth cutoff \(\chi\), compactly supported in \(U\), identically one on \(U'\). For \(v_j=\chi(u_j-u)\), the Leibniz rule, uniform convergence and convergence \(Lu_j\to0\) imply \((\partial_1-i\partial_2)v_j\to0\) in \(L^2\); the bounded zeroth-order term of \(L\) contributes \(o(1)\). For compactly supported \(v_j\),
+\(\|\nabla v_j\|_2^2=\|(\partial_1-i\partial_2)v_j\|_2^2\) by Plancherel (or integration by parts). This proves the claimed local convergence. A subsequence converges almost everywhere in the derivatives, so Fatou's lemma and \(\int_{U'}H(u_j,Du_j)\to0\) imply \(H(u,Du)=0\) there. By smoothness, \(|Du|^2=c|u|^2\) everywhere on \(U'\).
+
+On this zero-free disk set \(f=\log|u|\). The smooth nonvanishing anti-holomorphic factor above has harmonic log modulus, so \(\Delta f=-B\). Meanwhile \(Lu=0\) gives \(\partial_1\rho=-\rho V_2\) and \(\partial_2\rho=\rho V_1\) in the local polar expression. Combining these with \(|Du|^2=c\rho^2\) gives \(|\nabla f|^2=c/2\). Now the Euclidean identity
+\[
+\tfrac12\Delta|\nabla f|^2=|\nabla^2 f|^2+\nabla f\cdot\nabla(\Delta f)
+\]
+forces the Hessian of \(f\) to vanish on \(U'\), contradicting \(\Delta f=-B\). This proves (2).
+
+\section{Global consequence}
+The same \(\delta\) applies on every \(Q+m\), \(m\in\mathbb Z^2\): \(A(x+m)=A(x)+A(m)\), so the translated function \(v(x)=e^{iA(m)\cdot x}u(x+m)\) satisfies \(D v(x)=e^{iA(m)\cdot x}(Du)(x+m)\) and likewise for \(L\). Hence \(F\) and \(|u|^p\) transform without change in values. Sum (2) over the tiles (their boundaries have measure zero) and apply (1). For every \(u\in C_c^\infty(\mathbb R^2;\mathbb C)\),
+\[
+\int |Du|^p\ \ge\ (c^q+\delta)\int|u|^p.
+\]
+Norm convergence in the magnetic Sobolev completion extends this inequality to the precise variational domain. In particular the strict inequality is for the \textbf{infimum}, not only each individual Rayleigh quotient; it does not assume global compactness or existence of a minimizer.
+
+\section{Why the chiral equation alone is insufficient}
+
+For \(B>0\), take \(u=e^{-B|x|^2/4}\). Then \(Lu=0\) in the symmetric gauge, just as for a lowest Landau state at \(p=2\). But
+\[
+\frac{|Du(x)|^2}{|u(x)|^2}=\frac{B^2|x|^2}{2}
+\]
+varies on every open disk. For \(p>2\) the convexity defect therefore remains positive away from the locus where this ratio is \(2B/p\). The proof excludes even local sequences approaching both equality conditions simultaneously.
+
+\section*{Verification and disclosure}
+The manuscript is a private candidate with AI-assisted preparation. The director's first mathematical pass and literature comparison are included with the source. The Lean file checks the vanishing Hessian component deduction in the Bochner contradiction, over the integers. External peer review remains pending.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

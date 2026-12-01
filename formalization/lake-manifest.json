@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "strict_magnetic_p_laplacian",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
